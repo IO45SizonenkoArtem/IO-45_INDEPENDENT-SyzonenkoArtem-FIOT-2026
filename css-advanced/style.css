@@ -1,0 +1,407 @@
+/* Самостійна робота №2. CSS Просунутий */
+
+/* ---------- Змінні теми ---------- */
+:root {
+  --bg: #f4f6fb;
+  --card: #ffffff;
+  --ink: #1b2333;
+  --muted: #5b6475;
+  --accent: #0057b7;
+  --yellow: #ffd500;
+  --radius: 14px;
+  --shadow: 0 10px 30px rgba(10, 47, 102, 0.12);
+  color-scheme: light;
+}
+
+/* Темна тема без JavaScript: :has() перевіряє стан чекбокса всередині сторінки */
+:root:has(#theme:checked) {
+  --bg: #0f1724;
+  --card: #18233a;
+  --ink: #e8eefc;
+  --muted: #9fb0cf;
+  --accent: #6ea8ff;
+  --shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+  color-scheme: dark;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  color: var(--ink);
+  background: var(--bg);
+  font-family: "Segoe UI", Arial, sans-serif;
+  line-height: 1.55;
+  transition: background-color 0.4s, color 0.4s;
+}
+
+code {
+  padding: 0.05em 0.35em;
+  border-radius: 4px;
+  background: color-mix(in srgb, var(--accent) 14%, transparent);
+  font-family: Consolas, monospace;
+  font-size: 0.9em;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+/* ---------- Шапка ---------- */
+.hero {
+  padding: clamp(32px, 6vw, 72px) clamp(16px, 5vw, 64px);
+  color: #ffffff;
+  background:
+    radial-gradient(circle at 85% 20%, rgba(255, 213, 0, 0.45), transparent 40%),
+    linear-gradient(135deg, #0a2f66, #0057b7);
+}
+
+.hero h1 {
+  margin: 0.2em 0;
+  font-size: clamp(2rem, 6vw, 4rem);
+  line-height: 1.05;
+}
+
+.hero p {
+  max-width: 40rem;
+  margin: 0 0 1rem;
+}
+
+.eyebrow {
+  color: var(--yellow);
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.theme-switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.4rem 0.9rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.15);
+  cursor: pointer;
+}
+
+.theme-switch code {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+/* ---------- Сітка демонстрацій ---------- */
+.demos {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
+  gap: 24px;
+  max-width: 1200px;
+  margin: -32px auto 0;
+  padding: 0 clamp(16px, 4vw, 40px) 40px;
+}
+
+.demo {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 24px;
+  border-radius: var(--radius);
+  background: var(--card);
+  box-shadow: var(--shadow);
+}
+
+.demo.wide {
+  grid-column: 1 / -1;
+}
+
+.demo h2 {
+  margin: 0;
+  font-size: 1.15rem;
+}
+
+.props {
+  margin: auto 0 0;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+/* 1. Змінні: колір кожного жетона обчислюється з одного числа --hue */
+.tokens {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.token {
+  padding: 0.4em 1em;
+  border: 2px solid hsl(var(--hue) 70% 45%);
+  border-radius: 999px;
+  color: hsl(var(--hue) 70% 30%);
+  background: hsl(var(--hue) 80% 92%);
+  font-size: clamp(0.9rem, 1vw + 0.6rem, 1.2rem);
+  font-weight: 700;
+}
+
+/* 2. Градієнти: прапор, смужки і світлова пляма в одному background */
+.flag-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  min-height: 150px;
+  padding: 18px;
+  border-radius: var(--radius);
+  color: #ffffff;
+  background:
+    repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.08) 0 10px, transparent 10px 20px),
+    radial-gradient(circle at 80% 30%, rgba(255, 255, 255, 0.35), transparent 35%),
+    linear-gradient(to bottom, #0057b7 50%, #e0b800 50%);
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.5);
+}
+
+.flag-card strong {
+  font-size: 1.3rem;
+}
+
+/* 3. 3D-перевертання картки */
+.flip {
+  height: 150px;
+  perspective: 800px;
+  outline: none;
+}
+
+.flip-inner {
+  position: relative;
+  height: 100%;
+  transition: transform 0.7s cubic-bezier(0.3, 0.7, 0.3, 1);
+  transform-style: preserve-3d;
+}
+
+.flip:hover .flip-inner,
+.flip:focus-visible .flip-inner {
+  transform: rotateY(180deg);
+}
+
+.flip-front,
+.flip-back {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 16px;
+  border-radius: var(--radius);
+  text-align: center;
+  backface-visibility: hidden;
+}
+
+.flip-front {
+  color: #0a2f66;
+  background: var(--yellow);
+  font-size: 1.2rem;
+  font-weight: 700;
+}
+
+.flip-back {
+  color: #ffffff;
+  background: var(--accent);
+  transform: rotateY(180deg);
+}
+
+/* 4. Анімація потяга між станціями */
+.train-track {
+  position: relative;
+  height: 110px;
+  border-radius: var(--radius);
+  background:
+    linear-gradient(var(--muted), var(--muted)) 0 64px / 100% 3px no-repeat,
+    color-mix(in srgb, var(--accent) 8%, var(--card));
+}
+
+.train {
+  position: absolute;
+  top: 34px;
+  left: 4%;
+  font-size: 30px;
+  animation: ride 6s ease-in-out infinite alternate;
+}
+
+@keyframes ride {
+  0%,
+  10% {
+    left: 4%;
+  }
+
+  45%,
+  55% {
+    left: calc(50% - 18px);
+  }
+
+  90%,
+  100% {
+    left: calc(96% - 36px);
+  }
+}
+
+.station {
+  position: absolute;
+  top: 74px;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.station::before {
+  content: "";
+  position: absolute;
+  top: -15px;
+  left: 50%;
+  width: 12px;
+  height: 12px;
+  border: 3px solid var(--accent);
+  border-radius: 50%;
+  background: var(--card);
+  translate: -50% 0;
+}
+
+.s1 { left: 6%; }
+.s2 { left: 50%; translate: -50% 0; }
+.s3 { right: 6%; }
+
+@media (prefers-reduced-motion: reduce) {
+  .train {
+    animation: none;
+  }
+
+  .flip-inner {
+    transition: none;
+  }
+}
+
+/* 5. Фільтри */
+.filters {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+
+.filters figure {
+  margin: 0;
+  overflow: hidden;
+  border-radius: 8px;
+  background: #0057b7;
+}
+
+.filters img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+  object-fit: cover;
+}
+
+.filters figcaption {
+  padding: 4px;
+  color: #ffffff;
+  font-size: 0.75rem;
+  text-align: center;
+}
+
+.filters .sepia img {
+  filter: sepia(0.8) contrast(1.2);
+}
+
+.filters .blue img {
+  filter: grayscale(1);
+  mix-blend-mode: multiply;
+}
+
+/* 6. Сучасні селектори */
+.checklist {
+  display: grid;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.checklist li {
+  padding: 8px 12px;
+  border-radius: 8px;
+  transition: background-color 0.2s;
+}
+
+.checklist li:nth-child(odd) {
+  background: color-mix(in srgb, var(--accent) 7%, transparent);
+}
+
+/* Рядок з відміченим чекбоксом: батьківський селектор :has() */
+.checklist li:has(:checked) {
+  color: var(--muted);
+  text-decoration: line-through;
+}
+
+.checklist :is(input, label) {
+  cursor: pointer;
+}
+
+.checklist input {
+  accent-color: var(--accent);
+}
+
+/* :where() має нульову специфічність, тому правило легко перевизначити */
+:where(.checklist) label:not(:hover) {
+  opacity: 0.95;
+}
+
+/* 7. Container queries */
+.card-container {
+  container-type: inline-size;
+  resize: horizontal;
+  overflow: auto;
+  max-width: 100%;
+  padding-bottom: 4px;
+}
+
+.city-card {
+  display: grid;
+  grid-template-areas:
+    "image"
+    "text";
+  overflow: hidden;
+  border-radius: var(--radius);
+  background: color-mix(in srgb, var(--accent) 8%, var(--card));
+}
+
+.city-card img {
+  grid-area: image;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+}
+
+.city-card div {
+  grid-area: text;
+  padding: 16px;
+}
+
+.city-card h3 {
+  margin: 0 0 6px;
+}
+
+@container (min-width: 560px) {
+  .city-card {
+    grid-template-areas: "image text";
+    grid-template-columns: 240px 1fr;
+  }
+
+  .city-card img {
+    height: 100%;
+    aspect-ratio: auto;
+  }
+}
+
+.footer {
+  padding: 0 16px 32px;
+  color: var(--muted);
+  font-size: 0.85rem;
+  text-align: center;
+}

@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CSS Просунутий | Самостійна робота №2</title>
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="hero">
+    <p class="eyebrow">Самостійна робота №2</p>
+    <h1>CSS Просунутий</h1>
+    <p>Можливості сучасного CSS на прикладах туристичного путівника. Під кожним прикладом указано використані властивості.</p>
+    <label class="theme-switch"><input type="checkbox" id="theme"> Темна тема (селектор <code>:has()</code>)</label>
+  </header>
+
+  <main class="demos">
+
+    <section class="demo">
+      <h2>1. Змінні та функції</h2>
+      <div class="tokens">
+        <span class="token" style="--hue: 212">Київ</span>
+        <span class="token" style="--hue: 140">Львів</span>
+        <span class="token" style="--hue: 28">Одеса</span>
+        <span class="token" style="--hue: 330">Харків</span>
+      </div>
+      <p class="props"><code>--hue</code>, <code>var()</code>, <code>hsl()</code>, <code>calc()</code>, <code>clamp()</code> для розміру шрифту</p>
+    </section>
+
+    <section class="demo">
+      <h2>2. Градієнти та фон</h2>
+      <div class="flag-card">
+        <strong>Маршрут дня</strong>
+        <span>Київ → Чернігів</span>
+      </div>
+      <p class="props"><code>linear-gradient</code>, <code>radial-gradient</code>, <code>repeating-linear-gradient</code>, кілька фонів</p>
+    </section>
+
+    <section class="demo">
+      <h2>3. Трансформації і переходи</h2>
+      <div class="flip" tabindex="0">
+        <div class="flip-inner">
+          <div class="flip-front">Кам'янець-Подільський</div>
+          <div class="flip-back">Фортеця XIV–XVIII ст. на скелястому острові в каньйоні Смотрича</div>
+        </div>
+      </div>
+      <p class="props">Наведіть курсор: <code>transform: rotateY()</code>, <code>perspective</code>, <code>backface-visibility</code>, <code>transition</code></p>
+    </section>
+
+    <section class="demo">
+      <h2>4. Анімації @keyframes</h2>
+      <div class="train-track">
+        <span class="train" aria-hidden="true">🚆</span>
+        <span class="station s1">Київ</span>
+        <span class="station s2">Вінниця</span>
+        <span class="station s3">Одеса</span>
+      </div>
+      <p class="props"><code>@keyframes</code>, <code>animation</code>, <code>animation-timing-function</code>, <code>prefers-reduced-motion</code></p>
+    </section>
+
+    <section class="demo">
+      <h2>5. Фільтри і змішування</h2>
+      <div class="filters">
+        <figure><img src="images/lviv.jpg" alt="Львівський оперний театр" width="480" height="320"><figcaption>оригінал</figcaption></figure>
+        <figure class="sepia"><img src="images/lviv.jpg" alt="" width="480" height="320"><figcaption>sepia + contrast</figcaption></figure>
+        <figure class="blue"><img src="images/lviv.jpg" alt="" width="480" height="320"><figcaption>mix-blend-mode</figcaption></figure>
+      </div>
+      <p class="props"><code>filter</code>, <code>mix-blend-mode</code>, <code>object-fit</code>, <code>aspect-ratio</code></p>
+    </section>
+
+    <section class="demo">
+      <h2>6. Сучасні селектори</h2>
+      <ul class="checklist">
+        <li><label><input type="checkbox" checked> Квиток</label></li>
+        <li><label><input type="checkbox"> Паспорт</label></li>
+        <li><label><input type="checkbox"> Павербанк</label></li>
+        <li><label><input type="checkbox"> Зручне взуття</label></li>
+      </ul>
+      <p class="props"><code>:has()</code>, <code>:is()</code>, <code>:where()</code>, <code>:not()</code>, <code>:nth-child()</code>, <code>accent-color</code></p>
+    </section>
+
+    <section class="demo wide">
+      <h2>7. Grid-області та container queries</h2>
+      <div class="card-container">
+        <article class="city-card">
+          <img src="images/lviv.jpg" alt="" width="480" height="320">
+          <div>
+            <h3>Львів</h3>
+            <p>Картка змінює розкладку залежно від ширини свого контейнера, а не вікна.</p>
+          </div>
+        </article>
+      </div>
+      <p class="props"><code>grid-template-areas</code>, <code>container-type</code>, <code>@container</code>, змініть ширину вікна</p>
+    </section>
+
+  </main>
+
+  <footer class="footer">Сизоненко Артем, ІО-45 · фото: Oleksandr Samoylyk, Wikimedia Commons, суспільне надбання</footer>
+</body>
+</html>
